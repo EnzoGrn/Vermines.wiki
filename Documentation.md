@@ -1,2 +1,2 @@
 - [[Github Action|Github Action]]
-- [[Vermines|Documentation Technique - Vermines]]
+- [[Vermines|Documentation-Technique-‐-Vermines]]
