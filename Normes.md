@@ -1,3 +1,11 @@
+Here you'll find all the Git and Github standards used for this project.
+
+Contents:
+- [Template PR](https://github.com/EnzoGrn/Vermines/wiki/Normes#template-pr)
+- [Normes commits](https://github.com/EnzoGrn/Vermines/wiki/Normes#normes-commits)
+- [Normes branches](https://github.com/EnzoGrn/Vermines/wiki/Normes#normes-branches)
+- [Semantic versioning](https://github.com/EnzoGrn/Vermines/wiki/Normes#semver-rules)
+
 # Template PR
 
 ## Verification method
@@ -248,7 +256,7 @@ A docs branch is used for updating documentation, such as README files, user gui
 - Must merge back into: `dev` and `master`
 - Branch naming convention: `docs`
 
-# How to write the branch name ?
+## How to write the branch name ?
 
 So you need to use a **category** (seen below), and add to it:
 
@@ -336,11 +344,9 @@ release, they are merged into main and back into develop.
 typically increment the patch version and, once fixed, are merged back
 into main and develop, followed by an immediate release.
 
-# Examples
+## Examples
 
-## Application in Software Types
-
-### Games
+## Application in Software Types - Games
 
 Games frequently undergo significant evolution, demanding clear communication through versioning.
 
