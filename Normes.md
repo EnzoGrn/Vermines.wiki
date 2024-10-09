@@ -346,7 +346,7 @@ into main and develop, followed by an immediate release.
 
 ## Examples
 
-## Application in Software Types - Games
+### Application in Software Types - Games
 
 Games frequently undergo significant evolution, demanding clear communication through versioning.
 
