@@ -20,13 +20,13 @@ Cette documentation évoluera au fil du temps en fonction des ajouts et des modi
 - [Introduction](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#introduction)
 - [Architecture du module](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#architecture-du-module)
 - [Classes principales](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#classes-principales)
-    - [CardData](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#carddata]
+    - [CardData](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#carddata)
     - [Card](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#card)
     - [CardBuilder](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#cardbuilder)
     - [CardFactory](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#cardfactory)
     - [CardParser](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#cardparser)
     - [Effets de cartes](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#effets-de-cartes)
-- [Fonctionnalités](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#fonctionnalites)
+- [Fonctionnalités](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#fonctionnalités)
 - [Extension du module](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#extenstion-du-module)
 
 ## Introduction
