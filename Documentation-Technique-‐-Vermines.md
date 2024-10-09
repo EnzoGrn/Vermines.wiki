@@ -10,7 +10,7 @@ Cette documentation évoluera au fil du temps en fonction des ajouts et des modi
 
 ### Modules
 
-- [Building Card System](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#building_card_system)
+- [Building Card System](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#building-card-system)
 
 <details>
   <summary><h1>Building Card System</h1></summary>
@@ -18,16 +18,16 @@ Cette documentation évoluera au fil du temps en fonction des ajouts et des modi
 ## Sommaire
 
 - [Introduction](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#introduction)
-- [Architecture du module](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#architecture_du_module)
-- [Classes principales](https://www.notion.so/Building-Card-System-11755ef261d88008a4f2d6e015d53a3a?pvs=21)](https://www.notion.so/Building-Card-System-11755ef261d88008a4f2d6e015d53a3a?pvs=21)
-    - [CardData](https://www.notion.so/Building-Card-System-11755ef261d88008a4f2d6e015d53a3a?pvs=21)](https://www.notion.so/Building-[Card](https://www.notion.so/Building-Card-System-11755ef261d88008a4f2d6e015d53a3a?pvs=21)-System-11755ef261d88008a4f2d6e015d53a3a?pvs=21)
-    - [Card](https://www.notion.so/Building-Card-System-11755ef261d88008a4f2d6e015d53a3a?pvs=21)
-    - [CardBuilder](https://www.notion.so/Building-Card-System-11755ef261d88008a4f2d6e015d53a3a?pvs=21)](https://www.notion.so/Building-Card-System-11755ef261d88008a4f2d6e015d53a3a?pvs=21)
-    - [CardFactory](https://www.notion.so/Building-Card-System-11755ef261d88008a4f2d6e015d53a3a?pvs=21)](https://www.notion.so/Building-Card-System-11755ef261d88008a4f2d6e015d53a3a?pvs=21)
-    - [CardParser](https://www.notion.so/Building-Card-System-11755ef261d88008a4f2d6e015d53a3a?pvs=21)](https://www.notion.so/Building-Card-System-11755ef261d88008a4f2d6e015d53a3a?pvs=21)
-    - [Effets de cartes](https://www.notion.so/Building-Card-System-11755ef261d88008a4f2d6e015d53a3a?pvs=21)](https://www.notion.so/Building-Card-System-11755ef261d88008a4f2d6e015d53a3a?pvs=21)
-- [Fonctionnalités](https://www.notion.so/Building-Card-System-11755ef261d88008a4f2d6e015d53a3a?pvs=21)](https://www.notion.so/Building-Card-System-11755ef261d88008a4f2d6e015d53a3a?pvs=21)
-- [Extension du module](https://www.notion.so/Building-Card-System-11755ef261d88008a4f2d6e015d53a3a?pvs=21)](https://www.notion.so/Building-Card-System-11755ef261d88008a4f2d6e015d53a3a?pvs=21)
+- [Architecture du module](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#architecture-du-module)
+- [Classes principales](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#classes-principales)
+    - [CardData](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#carddata]
+    - [Card](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#card)
+    - [CardBuilder](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#cardbuilder)
+    - [CardFactory](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#cardfactory)
+    - [CardParser](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#cardparser)
+    - [Effets de cartes](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#effets-de-cartes)
+- [Fonctionnalités](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#fonctionnalites)
+- [Extension du module](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#extenstion-du-module)
 
 ## Introduction
 
@@ -52,5 +52,171 @@ Les composants principaux sont :
 
 L'architecture suit les principes de la programmation orientée objet et permet une extension facile grâce à l'héritage et l'encapsulation des données via des interfaces et des classes abstraites.
 
+## Classes principales
 
+### Class `CardData`
+
+```csharp
+public class CardData : ScriptableObject {
+    public string Name;
+    public string Description;
+    public CardType Type;
+ 
+    public int Eloquence;
+    public int Souls;
+ 
+    public Sprite Sprite;
+
+    public PassiveEffect PassiveEffect;
+    public TurnStartEffect TurnStartEffect;
+    public PlayedEffect PlayedEffect;
+    public DiscardEffect DiscardEffect;
+    public SacrificeEffect SacrificeEffect;
+}
+```
+
+- **Description** : Représente les données d'une carte. Cette classe est dérivée de `ScriptableObject` pour faciliter l'édition dans Unity.
+- **Propriétés** :
+    - `Name` : Nom de la carte.
+    - `Description` : Description de la carte.
+    - `Type` : Type de carte (ex. : Partisan, Equipment, etc.).
+    - `Eloquence`, `Souls` : Statistiques de la carte.
+    - `Sprite` : Image associée à la carte.
+    - Divers effets (ex. : `PassiveEffect`, `TurnStartEffect`, etc.) qui définissent les actions de la carte pendant la partie.
+- **Utilités :** Cette class va nous permettre de créer des cartes en seulement quelque clique sur l’écran et de sauvegarder sa data, ce qui nous permettra d’intégrer en continue de façon simple des nouvelles cartes dans notre jeu. Ainsi à l’aide d’un clique droit dans le ***Content Browser*** de Unity, on est capable de créer une **Card Configuration** (CardData), et de pouvoir juste après la customiser.
+
+![Création of CardData](https://github.com/user-attachments/assets/f5bd1bc4-cbca-4d1c-8214-ce046d59286d)
+![CardData Properties](https://github.com/user-attachments/assets/ed65c02b-d798-40c8-a533-9b882af5ded8)
+
+### Class `Card`
+
+```csharp
+public abstract class Card : ICard {
+
+		private CardData _Data;
+    public CardData Data { get; set; }
+}
+```
+
+- **Description** : Classe abstraite pour toutes les cartes. Chaque type de carte hérite de cette classe et peut implémenter des comportements spécifiques.
+- **Propriétés** :
+    - `Data` : Contient les données associées à la carte (via `CardData`).
+- **Utilités** : Cela va permettre lors de la construction de la logique des cartes, de manipuler de paquets de **ICard** et ne pas devoir faire des listes de chaque type de cartes.
+
+Sous-classes héritant de `Card` :
+
+- **`PartisanCard`** : Spécialisation pour les cartes de type Partisan.
+- **`EquipmentCard`** : Spécialisation pour les cartes d'équipement.
+- **`ToolsCard`** : Spécialisation pour les cartes d'outils.
+
+### Class `CardFactory`
+
+```csharp
+public static class CardFactory {
+    static private CardData CardParser(string cardConfig);
+    static private Card CardBuilder(CardData cardConfig);
+
+    static public Card CreateCard(string cardConfig);
+    static public Card CreateCard(CardData cardConfig);
+}
+```
+
+- **Description** : Cette classe s'occupe de la création des cartes à partir des fichiers de configuration. Elle repose sur le **CardBuilder** pour construire les cartes.
+- **Fonctions** :
+    - `CardParser(cardConfigFile)` : Parse un fichier de configuration de carte (JSON).
+    - `CardBuildercardConfig)` : Appelle un design pattern ‘**Builder**’, afin de créer une instance de carte.
+    - `Create(cardConfig)` : Crée une carte à partir d'un fichier de configuration JSON ou d’un CardData.
+
+### Class `CardParser`
+
+```csharp
+public class CardParser {
+    public CardData Parse(string config);
+    
+    private void ParseEffect(JSONObject json, string effectKey, string parametersKey,
+                             System.Action<string, List<object>> factory);
+}
+```
+
+- **Description** : Gère l'analyse (parsing) des fichiers JSON qui contiennent la configuration des cartes.
+- **Fonctions** :
+    - `Parse(config)` : Transforme un fichier JSON en un objet `CardData`.
+    - `Parse(json, effect, parameters, factory)` : Transforme la partie du fichier JSON comprenant un effet, et ses arguments afin d’en instancier une class relié à cette effet et la relié à la carte ciblé.
+
+### Effets de cartes
+
+### Interface `IEffect`
+
+```csharp
+public interface IEffect {
+    void Apply();
+}
+```
+
+- **Description** : Interface que chaque effet de carte doit implémenter. Elle impose la méthode `Apply()`.
+
+### Effets concrets
+
+- **PassiveEffect**, **TurnStartEffect**, **PlayedEffect**, **DiscardEffect**, **SacrificeEffect** : Ces classes représentent différents moments où des effets de carte peuvent être appliqués. Elles héritent toutes de l'interface `IEffect`.
+
+### Créer son propre effet
+
+Pour créer son propre effet c’est très simple il faut d’abord choisir sa propriété parmi celle existante :
+
+- **PassiveEffect**: Un effet passive est un effet toujours valable mais qui se déclenche lors d’un événements précis ou non. (Example: Lorsqu’un outils est utilisé gagnez **1E**.)
+- **TurnStartEffect**: Un effet de début de tour, est comme son nom l’indique un effet qui se déclenchera seulement lors du début du tour du joueur actuelle. (Exemple: Gagnez **2E**.)
+- **PlayedEffect**: Un effet jouer est un effet lancer lorsqu’une carte est joué et non défaussé. A ce moment la, l’action défini s’activera. (Example: Piochez 2 cartes, vous ne pouvez jouer qu’une seule **idole** par tour.)
+- **DiscardEffect**: Un effet de défausse est donc l’inverse de **PlayedEffect**, car lui se lance seulement lorsque le joueur ses défausser de la carte. (Example: Défausser le **brigand** pour gagner **2E** et piocher 1 carte puis défausser 1 carte.)
+- **SacrificeEffect**: Un effet de sacrifice est un effet qui se lance seulement lors d’un sacrifice, actuellement dans le jeu aucune carte n’a un tel effet, par contre cela peut permettre d’utiliser des animations au sacrifice d’un serviteur ou de créer de nouvelle mécanique de jeu.
+
+Par la suite il suffit d’implémenter la classe avec sa méthode  `Apply`.
+
+```csharp
+public class WonEloquence : TurnStartEffect {
+
+    public int Eloquence = 0;
+
+    public WonEloquence(List<Object> args)
+    {
+        Debug.Assert(args != null && args.Count == 1, "The arguments are not valid.");
+
+        try {
+            Eloquence = (int)args[0];
+        } catch (System.Exception e) {
+            Debug.LogError("An error occurred while trying to create the WonEloquence effect: " + e.Message);
+        }
+    }
+
+    public override void Apply()
+    {
+        // Il s'agit la d'un exemple car aucun GameManager n'existe pour l'instant.
+        GameManager.Instance.GetCurrentPlayer().Eloquence += Eloquence;
+    }
+}
+```
+
+### Factory d'effets
+
+Pour chaque effet, il existe une factory associée qui permet de créer dynamiquement des effets pendant l'exécution :
+
+```csharp
+public static class PassiveFactory {
+    public static PassiveEffect Create(string effectName, List<object> parameters);
+}
+```
+
+Chaque factory possède une méthode `Create` qui accepte le nom de l'effet et une liste de paramètres pour créer un effet spécifique.
+
+## Fonctionnalités
+
+1. **Création flexible de cartes** : Le module permet de créer facilement des cartes via le **CardBuilder** et le **CardFactory**.
+2. **Configuration dynamique des cartes** : Les fichiers JSON permettent de configurer des cartes dynamiquement sans besoin de modifications directes du code.
+3. **Effets personnalisés** : Grâce aux factories et à l'interface `IEffect`, les effets de carte sont hautement personnalisables et peuvent être étendus sans modifier la structure existante.
+4. **Modularité et réutilisation** : L'utilisation de classes abstraites et d'interfaces permet une forte réutilisation et modularité des composants.
+
+## Extension du module
+
+- **Ajout de nouveaux types d'effets** : Pour ajouter un nouvel effet, il suffit de créer une nouvelle classe qui hérite de l'interface `IEffect`, puis de l'enregistrer dans la factory correspondante.
+- **Ajout de nouveaux types de cartes** : Pour créer un nouveau type de carte, il suffit de dériver la classe abstraite `Card` et d'y ajouter les comportements spécifiques.
+- **Gestion des nouvelles propriétés** : Si de nouvelles propriétés doivent être ajoutées aux cartes, il est possible de modifier la classe `CardData` et d'adapter les factories et builders en conséquence.
 </details>
