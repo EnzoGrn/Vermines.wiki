@@ -606,4 +606,5 @@ Cette section définit les variables d'environnement nécessaires à l'exécutio
     Cette section est exécuter après le build et la réalisation des tests afin de s’assurer de sa stabilité avant de créer une release afin de pouvoir déploier le projet sur une version stable.
 
 Pour la maintenance du workflow, toutes les informations nécessaires ont été expliquées dans cette documentation. Si des informations manquent, veuillez consulter les commentaires disponibles dans le template, qui serviront de guide. Vous pouvez également contacter le développeur responsable du déploiement pour toute question supplémentaire.
-@[PharaEthan](https://github.com/PharaEthan/)
+
+[@PharaEthan](https://github.com/PharaEthan/)
