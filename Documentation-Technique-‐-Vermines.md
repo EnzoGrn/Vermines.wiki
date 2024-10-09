@@ -10,4 +10,4 @@ Cette documentation évoluera au fil du temps en fonction des ajouts et des modi
 
 ### Modules
 
-- [[Building Card System](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#Building_Card_System)]
+- [Building Card System](https://github.com/EnzoGrn/Vermines/wiki/Documentation-Technique-%E2%80%90-Vermines#Building_Card_System)
