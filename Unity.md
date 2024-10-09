@@ -59,7 +59,7 @@ Dans cette page, nous allons voir comment configurer les workflows Unity pour de
         # The result of the build can be found in the artifacts of the workflow.
         
         on:
-        	# Here it's an example, change it for respect OMGG's github convention
+          # Here it's an example, change it for respect OMGG's github convention
           push:
             branches:
               - main
