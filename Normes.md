@@ -1,14 +1,14 @@
 # Template PR
 
-## Methode de verification
+## Verification method
 
-- Vérifier que les tests sont fait.
-- Vérifier que la documentation est faite.
-- Refuser si ce n’est pas fait.
+- Check that tests have been performed.
+- Check documentation.
+- Reject if not done.
 
-## Template pour les PR
+## Template for PR
 
-Pour le titre de la PR, mettre l’issue ou le ticket Notion, puis le scope en séparant avec un tiret, et ajouter une description. Exemple: `Notion #22 - Workflows: build & test`
+For the PR title, put the issue or Notion ticket, then the scope separated with a hyphen, and add a description. Example: `Notion #22 - Workflows: build & test`
 
 ```markdown
 ## Pull Request
