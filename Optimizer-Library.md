@@ -128,11 +128,11 @@ Pour simplifier l'intégration de cette optimisation, un **prefab** nommé `Runt
 #### Fonctionnement du RuntimeOptimizerManager :
 
 #### 1. Ajout Manuel dans la Scène :
-    - Si vous ajoutez le prefab `RuntimeOptimizerManager` directement dans votre scène, il prendra automatiquement en charge la gestion des observateurs pour `Update`, `FixedUpdate`, et `LateUpdate`.
+- Si vous ajoutez le prefab **RuntimeOptimizerManager** directement dans votre scène, il prendra automatiquement en charge la gestion des observateurs pour _Update_, _FixedUpdate_, et _LateUpdate_.
 
 #### 2. Création Dynamique :
-    - Si le prefab `RuntimeOptimizerManager` n'est pas présent dans la scène, un `GameObject` sera créé dynamiquement au runtime dès qu'un **OptimizedBehaviour** (implémentant l'une des interfaces `IUpdateObserver`, `IFixedUpdateObserver`, ou `ILateUpdateObserver`) s'enregistre pour la première fois.
-    - Ce **GameObject** contiendra les gestionnaires nécessaires (`UpdateManager`, `FixedUpdateManager`, `LateUpdateManager`) via la mécanique de **Singleton**.
+- Si le prefab **RuntimeOptimizerManager** n'est pas présent dans la scène, un `GameObject` sera créé dynamiquement au runtime dès qu'un **OptimizedBehaviour** (implémentant l'une des interfaces _IUpdateObserver_, _IFixedUpdateObserver_, ou _ILateUpdateObserver_) s'enregistre pour la première fois.
+- Ce **GameObject** contiendra les gestionnaires nécessaires (_UpdateManager_, _FixedUpdateManager_, _LateUpdateManager_) via la mécanique de **Singleton**.
 
 #### Exemple d'Utilisation :
 
