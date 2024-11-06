@@ -120,3 +120,29 @@ public class OptimizedBehaviour : MonoBehaviour, IUpdateObserver {
 - **Flexibilité** : Les observateurs peuvent être ajoutés ou retirés dynamiquement.
 
 Avec cette approche, la performance du jeu est significativement améliorée, surtout dans les projets à grande échelle ou avec de nombreux objets actifs nécessitant des mises à jour fréquentes.
+
+## 6. Utilisation de RuntimeOptimizerManager
+
+Pour simplifier l'intégration de cette optimisation, un **prefab** nommé `RuntimeOptimizerManager` est disponible. Ce prefab gère automatiquement toutes les opérations liées aux mises à jour (`Update`, `FixedUpdate`, et `LateUpdate`).
+
+#### Fonctionnement du RuntimeOptimizerManager :
+
+#### 1. Ajout Manuel dans la Scène :
+    - Si vous ajoutez le prefab `RuntimeOptimizerManager` directement dans votre scène, il prendra automatiquement en charge la gestion des observateurs pour `Update`, `FixedUpdate`, et `LateUpdate`.
+
+#### 2. Création Dynamique :
+    - Si le prefab `RuntimeOptimizerManager` n'est pas présent dans la scène, un `GameObject` sera créé dynamiquement au runtime dès qu'un **OptimizedBehaviour** (implémentant l'une des interfaces `IUpdateObserver`, `IFixedUpdateObserver`, ou `ILateUpdateObserver`) s'enregistre pour la première fois.
+    - Ce **GameObject** contiendra les gestionnaires nécessaires (`UpdateManager`, `FixedUpdateManager`, `LateUpdateManager`) via la mécanique de **Singleton**.
+
+#### Exemple d'Utilisation :
+
+#### - Scénario sans prefab dans la scène :
+1. Un script utilisant OptimizedBehaviour appelle `UpdateManager.Instance.RegisterObserver(this);`.
+2. Le `RuntimeOptimizerManager` est automatiquement instancié, créant un GameObject qui contiendra les gestionnaires.
+
+#### Avantages :
+
+- **Flexibilité** : Aucun besoin de configuration spécifique si vous oubliez d'ajouter le prefab, le système s’auto-configure.
+- **Simplicité** : Une gestion centralisée dès le début ou à la volée selon les besoins du projet.
+
+En utilisant le `RuntimeOptimizerManager`, vous assurez une intégration fluide de cette optimisation, que ce soit en développement ou en production.
