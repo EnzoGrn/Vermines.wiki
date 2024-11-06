@@ -21,6 +21,8 @@ _Exemple de boucle d'éxécution dans le core de Unity pour éxécuter les fonct
 
 Ces vérifications, bien qu'indispensables pour garantir le bon fonctionnement du moteur, augmentent la charge de traitement et ralentissent le programme.
 
+![tabl](https://github.com/user-attachments/assets/80574d2d-320c-455d-8ad9-793689a0dade)
+
 ### Solution Proposée :
 
 Pour contourner ce problème, nous avons adopté une approche basée sur le **Observer Design Pattern**, où les objets qui nécessitent des mises à jour récurrentes s'abonnent à un gestionnaire central. Ce gestionnaire simule les appels `Update`, `FixedUpdate`, et `LateUpdate`, en évitant les surcoûts associés aux méthodes traditionnelles de **Unity**.
