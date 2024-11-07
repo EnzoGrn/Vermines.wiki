@@ -27,6 +27,8 @@ Le **Pattern Singleton** est utilisé pour garantir qu'une classe n'a qu'une seu
 #### 3.2 Singleton pour MonoBehaviour
 
 La classe `MonoBehaviourSingleton<T>` est une implémentation générique du Singleton, dédiée aux classes héritant de `MonoBehaviour`. Elle permet de gérer un objet unique et persistant pour des composants **Unity**.
+Si aucun `GameObject` n'est relié à un `MonoBehaviourSingleton` alors une `GameObject` sera instantié automatiquement à la scène et portera le nom 'Auto-generated' suivi du nom de la class exemple:
+'_Auto-generated UpdateManager_'
 
 #### 3.3 Singleton pour Classes Non-MonoBehaviour
 
