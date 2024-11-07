@@ -3,6 +3,7 @@
 ## 1. Introduction au Pattern Command
 
 Le **Pattern Command** est un patron de conception qui permet de transformer une requête en un objet autonome, de sorte que cette requête puisse être manipulée, enregistrée ou annulée comme une entité distincte. En divisant les actions en commandes distinctes, le **Pattern Command** permet de gérer des opérations complexes de manière flexible, telles que l'annulation d'actions (_undo_) et la création d'un historique des actions.
+[Page wikipedia](https://en.wikipedia.org/wiki/Command_pattern)
 
 ### Interfaces et Classes Clés
 
@@ -23,6 +24,7 @@ Le **Pattern Command** est un patron de conception qui permet de transformer une
 #### 3.1 Introduction au Pattern Singleton
 
 Le **Pattern Singleton** est utilisé pour garantir qu'une classe n'a qu'une seule instance à travers l'application et fournir un point d'accès global à cette instance. Ce pattern est particulièrement utile dans les jeux pour gérer des composants uniques, tels que les gestionnaires d'événements ou des systèmes centralisés de gestion d'états.
+[Page wikipedia](https://en.wikipedia.org/wiki/Singleton_pattern)
 
 #### 3.2 Singleton pour MonoBehaviour
 
