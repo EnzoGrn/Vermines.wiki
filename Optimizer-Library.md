@@ -35,6 +35,9 @@ Le **Observer Design Pattern** est un patron de conception qui permet à un suje
 
 ## 3. Structure des Gestionnaires
 
+Avant toute choses pour utilisés tous ce qui suivra dans cette page il faudra en haut des fichiers `.cs`, inclure le package OMGG:
+`using OMGG.Optimizer;`
+
 #### UpdateManager.cs
 
 - **Fonctionnalité** : Gère les abonnements aux mises à jour Update.
@@ -134,7 +137,7 @@ Pour simplifier l'intégration de cette optimisation, un **prefab** nommé `Runt
 
 #### 2. Création Dynamique :
 - Si le prefab **RuntimeOptimizerManager** n'est pas présent dans la scène, un `GameObject` sera créé dynamiquement au runtime dès qu'un **OptimizedBehaviour** (implémentant l'une des interfaces _IUpdateObserver_, _IFixedUpdateObserver_, ou _ILateUpdateObserver_) s'enregistre pour la première fois.
-- Ce **GameObject** contiendra les gestionnaires nécessaires (_UpdateManager_, _FixedUpdateManager_, _LateUpdateManager_) via la mécanique de **Singleton**.
+- Ce **GameObject** contiendra les gestionnaires nécessaires (_UpdateManager_, _FixedUpdateManager_, _LateUpdateManager_) via la mécanique de **MonoBehaviourSingleton**, qui va créer un object du nom de `Auto-generated {class_name}`.
 
 #### Exemple d'Utilisation :
 
