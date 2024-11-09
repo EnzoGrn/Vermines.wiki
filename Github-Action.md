@@ -540,25 +540,25 @@ Cette section définit les variables d'environnement nécessaires à l'exécutio
 
     7. **Téléversement des artefacts de tests :**
 
-```yaml
-- name: Store test results
-  uses: actions/upload-artifact@v3
-  if: always()
-  with:
-    name: Test results for ${{ matrix.targetPlatform }}
-    path: ${{ steps.tests.outputs.artifactsPath }}
-```
+        ```yaml
+        - name: Store test results
+          uses: actions/upload-artifact@v3
+          if: always()
+          with:
+            name: Test results for ${{ matrix.targetPlatform }}
+            path: ${{ steps.tests.outputs.artifactsPath }}
+        ```
 
     8. **Téléversement des artefacts de coverage :**
 
-```yaml
-- name: Code Coverage Report
-  uses: actions/upload-artifact@v3
-  if: always()
-  with:
-    name: Coverage results for ${{ matrix.targetPlatform }}
-    path: ${{ steps.tests.outputs.coveragePath }}
-```
+        ```yaml
+        - name: Code Coverage Report
+          uses: actions/upload-artifact@v3
+          if: always()
+          with:
+            name: Coverage results for ${{ matrix.targetPlatform }}
+            path: ${{ steps.tests.outputs.coveragePath }}
+        ```
 
     Cette section exécute les tests automatisés sur le projet, garantissant que le code fonctionne correctement après chaque build.
     
