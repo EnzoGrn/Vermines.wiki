@@ -196,6 +196,7 @@ Dans cette page, nous allons voir comment configurer les workflows Unity pour de
                     Library-${{ env.projectPath }}-
                     Library-
               - name: Run Test
+                id: tests
                 uses: game-ci/unity-test-runner@v4
                 env:
                   UNITY_LICENSE: ${{ env.UNITY_LICENSE }}
@@ -205,6 +206,20 @@ Dans cette page, nous allons voir comment configurer les workflows Unity pour de
                   projectPath: ${{ env.projectPath }}
                   githubToken: ${{ secrets.GITHUB_TOKEN }}
                   customImage: ${{ env.dockerImage }}
+                  checkName: ${{ matrix.testMode }} Test Results
+                  coverageOption: 'generateAdditionalMetrics;generateHtmlReport;generateBadgeReport'
+              - name: Store test results
+                uses: actions/upload-artifact@v3
+                if: always()
+                with:
+                  name: Test results for ${{ matrix.targetPlatform }}
+                  path: ${{ steps.tests.outputs.artifactsPath }}
+              - name: Code Coverage Report
+                uses: actions/upload-artifact@v3
+                if: always()
+                with:
+                  name: Coverage results for ${{ matrix.targetPlatform }}
+                  path: ${{ steps.tests.outputs.coveragePath }}
         
           release:
             needs:
