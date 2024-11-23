@@ -83,6 +83,6 @@ A devlog (development log) is an effective way to share your project's progress,
 5. **Call to Action**  
    *Share your feedback or sign up for our private playtest!*
 
-You can inspire yourself with this [example](https://www.dofus.com/fr/mmorpg/actualites/devblog/billets/1736925-dofus-unity-infobulles]
+You can inspire yourself with this [example](https://www.dofus.com/fr/mmorpg/actualites/devblog/billets/1736925-dofus-unity-infobulles)
 
 A well-written devlog not only showcases your progress but also strengthens your audience’s engagement with your project. 🎮
