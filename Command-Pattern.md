@@ -163,10 +163,10 @@ CommandInvoker.UndoCommand();
 
 Grâce à cette implémentation, nous avons :
 
--[x] **Une gestion centralisée** des commandes.
--[x] **Une meilleure gestion des erreurs** grâce aux statuts.
--[x] **Une flexibilité accrue**, chaque commande étant indépendante.
--[x] **Un support natif pour "Annuler une action".**
+- [x] **Une gestion centralisée** des commandes.
+- [x] **Une meilleure gestion des erreurs** grâce aux statuts.
+- [x] **Une flexibilité accrue**, chaque commande étant indépendante.
+- [x] **Un support natif pour "Annuler une action".**
 
 Ce système peut être étendu pour inclure :
 - **Un système de redo**.
