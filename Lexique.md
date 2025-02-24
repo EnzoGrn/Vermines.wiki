@@ -104,7 +104,7 @@ Objet:
 
 * Poison -> Poison
 
-* Miroir des damnés-> Mirror of damned
+* Miroir des damnés-> Mirror of the damned
 
 * Idole -> Idol
 
