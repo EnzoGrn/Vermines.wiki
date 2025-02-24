@@ -2,9 +2,10 @@ Here you'll find all the Git and Github standards used for this project.
 
 Contents:
 - [Template PR](https://github.com/EnzoGrn/Vermines/wiki/Normes#template-pr)
-- [Normes commits](https://github.com/EnzoGrn/Vermines/wiki/Normes#normes-commits)
-- [Normes branches](https://github.com/EnzoGrn/Vermines/wiki/Normes#normes-branches)
+- [Norme commits](https://github.com/EnzoGrn/Vermines/wiki/Normes#norme-commits)
+- [Norme branches](https://github.com/EnzoGrn/Vermines/wiki/Normes#norme-branches)
 - [Semantic versioning](https://github.com/EnzoGrn/Vermines/wiki/Normes#semver-rules)
+- [Issue](https://github.com/EnzoGrn/Vermines/wiki/Normes#issue)
 
 # Template PR
 
@@ -53,7 +54,7 @@ If you have any specific individuals in mind to review this pull request, you ca
 Specify the criteria that need to be met for this pull request to be considered complete and ready for merging.
 ```
 
-# Normes commits
+# Norme commits
 
 Norme KARMA: http://karma-runner.github.io/6.4/dev/git-commit-msg.html
 
@@ -152,7 +153,7 @@ to `--runner-port`.
 Any commit with the breaking change section will trigger a MAJOR 
 release and appear on the changelog independently of the commit type.
 
-# Normes branches
+# Norme branches
 
 ![Git-branching-model_page-0001 jpg](https://github.com/user-attachments/assets/44d9fdb0-e8bc-4060-bd5c-cd05ff165a1b)
 
@@ -353,3 +354,67 @@ Games frequently undergo significant evolution, demanding clear communication th
 - **Major Releases (e.g., From “The Witcher 3” to “The Witcher 4”):** Signify complete overhauls, new game mechanics, or sequels.
 - **Minor Releases (e.g., New map in “Among Us”):** Introduce new features such as maps, modes, or substantial content that don’t redefine the entire game.
 - **Patches (e.g., Bug fixes in “Cyberpunk 2077”):** Address performance improvements, bug fixes, or minor tweaks.
+
+# Issue
+
+This norme is for issue from bugs, not mandatory for others.
+
+Title example `Minimap – The yellow frame moves outside the minimap when zoomed out`
+
+The title is structured to be clear, specific, and informative at a glance. Here’s a breakdown of its composition:
+1. Component/Context (What part of the system is affected?)
+
+👉 "Minimap"
+
+    This immediately tells the reader that the issue is related to the minimap system.
+    If someone is skimming a list of issues, they can quickly identify which area of the project this concerns.
+
+2. Problem Description (What is happening?)
+
+👉 "The yellow frame moves outside the minimap"
+
+    "The yellow frame" → Specifies what element is affected.
+    "Moves outside the minimap" → Describes the issue in a way that is immediately understandable.
+
+3. Condition/Trigger (When does it happen?)
+
+👉 "when zoomed out"
+
+    Provides the condition under which the bug occurs.
+    This helps developers quickly reproduce and understand when the issue manifests.
+
+```
+## 📝 Description  
+<!-- Describe the issue or requested feature concisely.  
+If it's a bug, explain clearly what is not working.  
+If it's a feature request, describe what you would like to see implemented. -->  
+
+## 📸 Screenshots (if applicable)  
+<!-- Add screenshots to illustrate the issue or requested feature.  
+If it's a bug, an image showing the error can help understand the issue more quickly.  
+Use annotations if necessary. You can use Paint. -->  
+
+## 📌 Steps to reproduce the problem (if bug)  
+<!-- Provide detailed steps to reproduce the issue.  
+Be as precise as possible so that anyone can replicate it without ambiguity. -->  
+1. **Step 1**: …  
+2. **Step 2**: …  
+3. **Step 3**: …  
+
+## ✅ Expected behaviour  
+<!-- Describe what should normally happen.  
+This helps differentiate the expected outcome from the actual issue. -->  
+
+## ❌ Observed behaviour  
+<!-- Describe what is actually happening.  
+Mention how it differs from the expected behaviour and, if possible, specify under what conditions it occurs. -->  
+
+## 💡 Possible solution (optional)  
+<!-- If you have an idea for a fix, suggest it here.  
+This could be a potential cause of the issue or a technical suggestion for resolving it. -->  
+
+## 📋 Additional information  
+- **Project version:** `vX.Y.Z` <!-- Replace with the exact project version concerned. -->  
+- **Platform:** `Windows / macOS / Linux` <!-- Specify the operating system used. -->  
+- **Unity version:** `XXXX.X.XXfX` <!-- Indicate the exact Unity version used. -->  
+```
