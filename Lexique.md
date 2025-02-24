@@ -24,7 +24,7 @@ Partisan -> Partisan: Personnage du jeu représentant un insecte
 
 Outil -> Tool: Carte non partisan pouvant seulement être défaussée une fois par tour (hors missive) dans le but de réaliser une action
 
-Équipement -> Equipment: Carte non partisan présente sur la table, offrant des bonus au joueur.
+Équipement -> Equipment: Carte non partisan présente sur la table, offrant des bonus au joueur. Ne peut être acheter qu'une fois par joueur. Se place automatiquement dans la zone équipement sur la table
 
 Remplacer -> Replace: Changer une carte dans une ou plusieurs boutiques par une autre depuis le deck de la/les boutique.s correspondante.s
 
@@ -36,9 +36,11 @@ La main -> Hand: Ensemble des cartes pouvant être jouées
 
 Piocher -> Draw: Récupérer une carte dans son deck
 
+Pioche -> Draw (deck): Ensemble des cartes disponibles du joueur
+
 Achat -> Purchase: Toute transaction effectuée (dans les boutiques du jeu si non spécifié)
 
-Divinité -> Divinity: 
+Divinité -> Divinity: Divinité que vous cherchez à invoquer pour amener le chaos, vous conférant un effet bonus durant la partie
 
 Cultiste -> Cultist: Personnage représentant le joueur et sa famille
 
