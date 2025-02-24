@@ -83,3 +83,69 @@ Famille:
 * Grillon -> Cricket: Famille jouable par les joueurs
 
 * Coccinelle -> Ladybug: Famille jouable par les joueurs
+
+Partisan:
+
+* La reine -> Queen
+
+* Le magicien -> Magician
+
+* Forgeron -> Blacksmith
+
+* Dragoléon -> Dragoleon
+
+* Courtisane -> Courtesan
+
+* Chevalier -> Knight
+
+* Barde -> Bard
+
+* Garde royal -> Royal Guard
+
+* Messager royal -> Royal Messenger
+
+* Villageois -> Villager
+
+* Prêtre -> Priest
+
+* Marchand -> Merchant
+
+* Haut-Clerc -> High Cleric
+
+* Apothicaire -> Apothecary
+
+* Ecuyer -> Squire
+
+* Soldat -> Soldier
+
+* Croisé -> Cruaser
+
+* Brigand -> Bandit
+
+* Roublard -> Rogue
+
+* Assassin -> Assassin
+
+Objet:
+
+* Sceptre -> Scepter
+
+* Dague -> Dagger
+
+* Cape -> Cloak
+
+* Poison -> Poison
+
+* Miroir des damnés-> Mirror of damned
+
+* Idole -> Idol
+
+* Relique -> Relic
+
+* Parchemin dément -> Demented Scroll
+
+* Insectonomicon -> Insectonomicon
+
+* Ouvrière -> Worker
+
+* Missive royale -> Royal missive
