@@ -1,4 +1,4 @@
-| Vocabulaire | Traduction anglaise) | Description |
+| Vocabulaire | Traduction anglaise | Description |
 |-----|--------|------------|
 | Défausser | Discard | Mettre une carte de sa main dans sa défausse |
 | Défausse | Discard (deck) | Deck contenant les cartes défaussées et les cartes achetées pendant le tour |
