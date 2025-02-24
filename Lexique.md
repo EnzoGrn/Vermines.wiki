@@ -46,6 +46,8 @@ Cultiste -> Cultist: Personnage représentant le joueur et sa famille
 
 Tour -> Turn: Ensemble des phases passées par le joueur (act. au nombre de 4: Sacrifice, Gain, Action, Résolution)
 
+Niveau de boutique -> Market level: Influe sur les cartes pouvant être achetées (Cour uniquement)
+
 Phase -> Phase: Moment donné où le joueur peut effectuer des actions précises (sacrifier, jouer ses effets, piocher, ...)
 
 Annulation -> Annulation: Désactive la prochaine activation de l'effet de la carte ciblée
