@@ -95,6 +95,7 @@ as shown below.
 - **refactor** for refactoring production code, e.g. renaming a variable.
 - **test** for adding missing tests, refactoring tests; no production code change.
 - **build** for updating build configuration, development tools or other changes irrelevant to the user.
+- **chore** for any change that doesn't impact production (light baking, assets, etc).
 
 ### Example `<scope>` values:
 
