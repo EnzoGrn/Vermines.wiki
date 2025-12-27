@@ -14,7 +14,7 @@ One of the simplest ways to optimize a game is through asset compression. In our
 Let’s start with 2D assets. Before modifying the import settings of an asset, it is important to understand how these settings work and what result we want to achieve. Depending on the type of sprite used, certain configurations are more appropriate than others.
 
 The following illustration highlights the differences between several important settings:
-<img width="1692" height="949" alt="image" src="https://github.com/user-attachments/assets/de4b76d3-0a20-4e64-b6b7-6675570a3edd" />
+<img width="1692" alt="image" src="https://github.com/user-attachments/assets/de4b76d3-0a20-4e64-b6b7-6675570a3edd" max-width: 100%; height: auto; />
 
 Take some time to review this comparison before adjusting your settings. Depending on the type of asset, compression may or may not be applicable.
 
