@@ -1,0 +1,1 @@
+This page is dedicated to optimizing the game we use and how to replicate it. Most of these are Unity features that we try to use to their fullest potential.
