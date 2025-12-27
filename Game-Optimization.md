@@ -25,10 +25,10 @@ For NPCs, however, we used a different approach: point filtering, which allows c
 
 Unity provides two well-known methods to optimize 3D assets:
 
-- Mesh compression
+- **Mesh compression**
 Setting mesh compression to a low level usually has little impact on visual quality, except for models with a very low triangle count (such as low-poly assets). Since Vermines uses low-poly models, this method can be too aggressive and may degrade the visuals, even though it is effective at reducing file size.
 
-- Vertex compression per channel
+- **Vertex compression per channel**
 This approach allows finer control over which vertex data is compressed. Important thing to know is that Mesh Compression overrides Vertex compression per channel.
 
 For Vermines, we chose vertex compression per channel, as it provides a good balance between optimization and visual fidelity.
