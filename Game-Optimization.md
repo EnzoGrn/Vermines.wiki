@@ -49,6 +49,8 @@ To use static batching it is quite simple, you just have to toggle 'Batching sta
 
 <img width="443" height="280" alt="image" src="https://github.com/user-attachments/assets/958eb487-fac4-4822-8280-20fc31b10ec8" />
 
+You may also need to toggle the static batching in the player settings if it is not already the case.
+
 ### Occlusion Culling and Frustrum Culling
 
 Occlusion culling is a process which prevents Unity from performing rendering calculations for GameObjects that are completely hidden from view (occluded) by other GameObjects.
