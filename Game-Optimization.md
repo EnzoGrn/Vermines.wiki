@@ -36,3 +36,27 @@ This approach allows finer control over which vertex data is compressed. Importa
 For Vermines, we chose vertex compression per channel, as it provides a good balance between optimization and visual fidelity.
 More details can be found in this Unity resource (page 30):
 [Unity Console & PC Game Performance Optimization](https://unity.com/resources/console-pc-game-performance-optimization-unity-6?isGated=false)
+
+---
+
+## Rendering Optimization
+
+### Static Batching
+
+Static batching is a [draw call batching](https://docs.unity3d.com/2022.2/Documentation/Manual/DrawCallBatching.html) method that combines meshes that don’t move to reduce [draw calls](https://docs.unity3d.com/2022.2/Documentation/Manual/optimizing-draw-calls.html). It transforms the combined meshes into world space and builds one shared vertex and index buffer for them.
+
+To use static batching it is quite simple, you just have to toggle 'Batching static' from the top left dropdown static menu in the inspector of a gameobject.
+
+<img width="443" height="280" alt="image" src="https://github.com/user-attachments/assets/958eb487-fac4-4822-8280-20fc31b10ec8" />
+
+### Occlusion culling
+
+Occlusion culling is a process which prevents Unity from performing rendering calculations for GameObjects that are completely hidden from view (occluded) by other GameObjects.
+
+There is two different way of using it. The first (the one that we are using), go back to the same top left dropdown static menu in the inspector of a gameobject and toggle occluder static (can hide occludee static objects) and occludee (can be hidden by the occluder static objects).
+
+Generally speaking most of the objects use both occluder and ocludee. Maybe in some case for really big object it is not necessary to hide them because there are just too big to be hidden by an occluder.
+
+A second option isn't tested yet provide occlusion culling. It can only be used with URP or HDRP. And it can be done using this [link](https://docs.unity3d.com/6000.3/Documentation/Manual/urp/gpu-culling.html).
+
+Note that when we enable occlusion culling on a camera, frustrum culling is also applied. Frustrum culling is used to hide gameobjects that not present in the actual field of view of the camera.
