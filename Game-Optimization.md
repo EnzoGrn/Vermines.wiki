@@ -84,6 +84,14 @@ On *Vemines*, using the **Ultra Universal Render Pipeline Asset**, we observed a
 
 <img width="377" height="331" alt="GPU Resident Drawer Performance After" src="https://github.com/user-attachments/assets/30219d9d-3004-4260-bf16-a596b666d3cc" />
 
+Here is the exaplanation of the values above:
+- FPS: Frames per second
+- CPU Main: Total time to process one frame (and update the Editor for all windows)
+- CPU Render: Total time to render one frame of the Game view
+- Batches: Groups of draw calls to be drawn together
+- Tris (triangles) and Verts (vertices): Mesh geometry
+- SetPass calls: The number of times Unity must switch shader passes to render the GameObjects on-screen; each pass can introduce extra CPU overhead.
+
 ## Occlusion Culling and Frustum Culling
 
 **Occlusion culling** prevents Unity from rendering GameObjects that are completely hidden (occluded) by other objects, reducing unnecessary GPU work.
