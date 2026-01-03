@@ -51,14 +51,18 @@ To use static batching it is quite simple, you just have to toggle 'Batching sta
 
 You may also need to toggle the static batching in the player settings if it is not already the case.
 
+⚠️(No longer in use since the GPU Resident Drawer is now active, static batching doesn't really make difference in our case)⚠️
+
 ### Occlusion Culling and Frustrum Culling
 
 Occlusion culling is a process which prevents Unity from performing rendering calculations for GameObjects that are completely hidden from view (occluded) by other GameObjects.
 
-There is two different way of using it. The first (the one that we are using), go back to the same top left dropdown static menu in the inspector of a gameobject and toggle occluder static (can hide occludee static objects) and occludee (can be hidden by the occluder static objects).
+There is two different way of using it, both will be presented but we will the second option that provides better optmizations using the GPU.
+
+To enable the first one go back to the same top left dropdown static menu in the inspector of a gameobject and toggle occluder static (can hide occludee static objects) and occludee (can be hidden by the occluder static objects).
 
 Generally speaking most of the objects use both occluder and ocludee. Maybe in some case for really big object it is not necessary to hide them because there are just too big to be hidden by an occluder.
 
-A second option isn't tested yet provide occlusion culling. It can only be used with URP or HDRP. And it can be done using this [link](https://docs.unity3d.com/6000.3/Documentation/Manual/urp/gpu-culling.html).
+The second option focus on the GPU Resident Drawer. It can only be used with URP or HDRP. Please follow this links that provides the steps to implement it: [link](https://docs.unity3d.com/6000.3/Documentation/Manual/urp/gpu-culling.html) (it doesn't take a lot of time).
 
 Note that when we enable occlusion culling on a camera, frustrum culling is also applied. Frustrum culling is used to hide gameobjects that are not present in the actual field of view of the camera.
