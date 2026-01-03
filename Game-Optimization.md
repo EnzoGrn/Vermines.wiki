@@ -66,6 +66,12 @@ You will probably need to make this setup for every urp assets reder pipeline fo
 - high quality
 - ...
 
+For vemines using the ultra universal render pipeline asset we can observe big improvement ~9ms to ~6-7ms:
+
+<img width="371" height="284" alt="Capture d&#39;écran 2026-01-03 135545" src="https://github.com/user-attachments/assets/98a96660-4273-4d90-bd9e-50b5ee59033f" />
+
+<img width="377" height="331" alt="Capture d&#39;écran 2026-01-03 135442" src="https://github.com/user-attachments/assets/30219d9d-3004-4260-bf16-a596b666d3cc" />
+
 
 ### Occlusion Culling and Frustrum Culling
 
