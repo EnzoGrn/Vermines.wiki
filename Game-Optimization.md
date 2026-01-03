@@ -91,7 +91,7 @@ On *Vemines*, using the **Ultra Universal Render Pipeline Asset**, we observed a
 There are **two ways** to use occlusion culling. Both are described below, but we primarily rely on the **second approach**, which provides better GPU-side optimizations.
 
 
-### Method 1 – Static Occlusion Culling (CPU-based)
+### Method 1 – Static Occlusion Culling
 
 1. Select a GameObject in the scene.
 2. In the **Inspector**, open the **Static** dropdown (top-left).
@@ -124,7 +124,7 @@ For each **Universal Render Pipeline Asset**, you must update the following sett
 Without this setting:
 
 * **Frustum culling works correctly**
-* **Occlusion culling fails to hide GameObjects**, even though it is enabled
+* **Occlusion culling seems to fail hidding GameObjects**, even though it is enabled
 
 
 ### Frustum Culling Reminder
