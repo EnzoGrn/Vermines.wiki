@@ -4,7 +4,7 @@ Here is a useful [reference link](https://docs.unity3d.com/6000.3/Documentation/
 
 ---
 
-## Assets Optimization
+# Assets Optimization
 
 One of the simplest ways to optimize a game is through asset compression. In our case, we focused on two main types of assets:
 - 2D assets (sprites)
@@ -39,9 +39,9 @@ More details can be found in this Unity resource (page 30):
 
 ---
 
-## Rendering Optimization
+# Rendering Optimization
 
-### Static Batching
+## Static Batching
 
 Static batching is a [draw call batching](https://docs.unity3d.com/2022.2/Documentation/Manual/DrawCallBatching.html) method that combines meshes that don’t move to reduce [draw calls](https://docs.unity3d.com/2022.2/Documentation/Manual/optimizing-draw-calls.html). It transforms the combined meshes into world space and builds one shared vertex and index buffer for them.
 
@@ -53,40 +53,84 @@ You may also need to toggle the static batching in the player settings if it is 
 
 ⚠️(No longer in use since the GPU Resident Drawer is now active, static batching doesn't really make difference in our case)
 
-### GPU Resident Drawer
+## GPU Resident Drawer
 
-The GPU Resident Drawer (available for both URP and HDRP) is a GPU-driven rendering system designed to optimize CPU time, offering significant performance benefits. It supports cross-platform rendering and is designed to work out-of-the-box with existing projects.
+The **GPU Resident Drawer** (available in both **URP** and **HDRP**) is a GPU-driven rendering system designed to significantly reduce CPU overhead. By shifting draw-call management to the GPU, it provides noticeable performance improvements while remaining fully cross-platform.
+It is designed to work **out of the box** with existing projects.
 
-To implment it please read the [Unity Console & PC Game Performance Optimization](https://unity.com/resources/console-pc-game-performance-optimization-unity-6?isGated=false) (page 93) or read this [thread](https://discussions.unity.com/t/gpu-driven-rendering-in-unity/930675) that gives more details.
+To enable and understand this feature, refer to:
 
-You will probably need to make this setup for every urp assets reder pipeline for:
-- very low quality
-- low quality
-- medium quality
-- high quality
-- ...
+* **Unity Console & PC Game Performance Optimization** (page 93)
+  👉 [[Link](https://unity.com/resources/console-pc-game-performance-optimization-unity-6?isGated=false)](https://unity.com/resources/console-pc-game-performance-optimization-unity-6?isGated=false)
+* This Unity discussion thread, which provides additional technical insights:
+  👉 [[GPU-driven rendering in Unity](https://discussions.unity.com/t/gpu-driven-rendering-in-unity/930675)](https://discussions.unity.com/t/gpu-driven-rendering-in-unity/930675)
 
-For vemines using the ultra universal render pipeline asset we can observe big improvement ~9ms to ~6-7ms:
+### Render Pipeline Setup
 
-<img width="371" height="284" alt="Capture d&#39;écran 2026-01-03 135545" src="https://github.com/user-attachments/assets/98a96660-4273-4d90-bd9e-50b5ee59033f" />
+You will most likely need to enable the GPU Resident Drawer **for each URP Render Pipeline Asset**, for example:
 
-<img width="377" height="331" alt="Capture d&#39;écran 2026-01-03 135442" src="https://github.com/user-attachments/assets/30219d9d-3004-4260-bf16-a596b666d3cc" />
+* Very Low Quality
+* Low Quality
+* Medium Quality
+* High Quality
+* Ultra Quality
+* …
+
+### Performance Results
+
+On *Vemines*, using the **Ultra Universal Render Pipeline Asset**, we observed a significant performance gain, reducing GPU frame time from approximately **~9 ms to ~6–7 ms**:
+
+<img width="371" height="284" alt="GPU Resident Drawer Performance Before" src="https://github.com/user-attachments/assets/98a96660-4273-4d90-bd9e-50b5ee59033f" />
+
+<img width="377" height="331" alt="GPU Resident Drawer Performance After" src="https://github.com/user-attachments/assets/30219d9d-3004-4260-bf16-a596b666d3cc" />
+
+## Occlusion Culling and Frustum Culling
+
+**Occlusion culling** prevents Unity from rendering GameObjects that are completely hidden (occluded) by other objects, reducing unnecessary GPU work.
+
+There are **two ways** to use occlusion culling. Both are described below, but we primarily rely on the **second approach**, which provides better GPU-side optimizations.
 
 
-### Occlusion Culling and Frustrum Culling
+### Method 1 – Static Occlusion Culling (CPU-based)
 
-Occlusion culling is a process which prevents Unity from performing rendering calculations for GameObjects that are completely hidden from view (occluded) by other GameObjects.
+1. Select a GameObject in the scene.
+2. In the **Inspector**, open the **Static** dropdown (top-left).
+3. Enable:
 
-There is two different way of using it, both will be presented but we will the second option that provides better optmizations using the GPU.
+   * **Occluder Static** → the object can hide other objects.
+   * **Occludee Static** → the object can be hidden by occluders.
 
-To enable the first one go back to the same top left dropdown static menu in the inspector of a gameobject and toggle occluder static (can hide occludee static objects) and occludee (can be hidden by the occluder static objects).
+In most cases, objects are marked as **both Occluder and Occludee**.
 
-Generally speaking most of the objects use both occluder and ocludee. Maybe in some case for really big object it is not necessary to hide them because there are just too big to be hidden by an occluder.
+> For very large objects (e.g. terrain, large buildings), marking them as *Occludee* may not be necessary, as they are unlikely to be fully hidden by other geometry.
 
-The second option focus on the GPU Resident Drawer. It can only be used with URP or HDRP. Please follow this links that provides the steps to implement it: [link](https://docs.unity3d.com/6000.3/Documentation/Manual/urp/gpu-resident-drawer.html#enable-the-gpu-resident-drawer) or using this book (page 95):
-[Unity Console & PC Game Performance Optimization](https://unity.com/resources/console-pc-game-performance-optimization-unity-6?isGated=false)
+### Method 2 – GPU-Driven Occlusion Culling (Recommended)
 
-You'll also need to change a setting of each universal render data asset. In the rendering section change the depth texture mode to after opaque. Without this parameter the frustrum culling works but the occlusion culling seems not to be able to hide gameobjects.
+This method relies on the **GPU Resident Drawer** and is only available with **URP or HDRP**.
+
+To enable it, follow:
+
+* Unity documentation:
+  👉 [Enable the GPU Resident Drawer](https://docs.unity3d.com/6000.3/Documentation/Manual/urp/gpu-resident-drawer.html#enable-the-gpu-resident-drawer)
+* Or **Unity Console & PC Game Performance Optimization** (page 95):
+  👉 [Book link](https://unity.com/resources/console-pc-game-performance-optimization-unity-6?isGated=false)
+
+### Required Additional Setting
+
+For each **Universal Render Pipeline Asset**, you must update the following setting:
+
+* **Rendering → Depth Texture Mode → After Opaque**
+
+Without this setting:
+
+* **Frustum culling works correctly**
+* **Occlusion culling fails to hide GameObjects**, even though it is enabled
 
 
-Note that when we enable occlusion culling on a camera, frustrum culling is also applied. Frustrum culling is used to hide gameobjects that are not present in the actual field of view of the camera.
+### Frustum Culling Reminder
+
+When **Occlusion Culling** is enabled on a **Camera**, **Frustum Culling** is always applied automatically.
+
+**Frustum culling** hides GameObjects that fall outside the camera’s field of view, while **occlusion culling** hides objects that are inside the view but blocked by other geometry.
+
+---
