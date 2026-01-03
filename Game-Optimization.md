@@ -61,9 +61,9 @@ It is designed to work **out of the box** with existing projects.
 To enable and understand this feature, refer to:
 
 * **Unity Console & PC Game Performance Optimization** (page 93)
-  👉 [[Link](https://unity.com/resources/console-pc-game-performance-optimization-unity-6?isGated=false)](https://unity.com/resources/console-pc-game-performance-optimization-unity-6?isGated=false)
+  👉 [Link](https://unity.com/resources/console-pc-game-performance-optimization-unity-6?isGated=false)
 * This Unity discussion thread, which provides additional technical insights:
-  👉 [[GPU-driven rendering in Unity](https://discussions.unity.com/t/gpu-driven-rendering-in-unity/930675)](https://discussions.unity.com/t/gpu-driven-rendering-in-unity/930675)
+  👉 [GPU-driven rendering in Unity](https://discussions.unity.com/t/gpu-driven-rendering-in-unity/930675)
 
 ### Render Pipeline Setup
 
