@@ -51,7 +51,21 @@ To use static batching it is quite simple, you just have to toggle 'Batching sta
 
 You may also need to toggle the static batching in the player settings if it is not already the case.
 
-⚠️(No longer in use since the GPU Resident Drawer is now active, static batching doesn't really make difference in our case)⚠️
+⚠️(No longer in use since the GPU Resident Drawer is now active, static batching doesn't really make difference in our case)
+
+### GPU Resident Drawer
+
+The GPU Resident Drawer (available for both URP and HDRP) is a GPU-driven rendering system designed to optimize CPU time, offering significant performance benefits. It supports cross-platform rendering and is designed to work out-of-the-box with existing projects.
+
+To implment it please read the [Unity Console & PC Game Performance Optimization](https://unity.com/resources/console-pc-game-performance-optimization-unity-6?isGated=false) (page 93) or read this [thread](https://discussions.unity.com/t/gpu-driven-rendering-in-unity/930675) that gives more details.
+
+You will probably need to make this setup for every urp assets reder pipeline for:
+- very low quality
+- low quality
+- medium quality
+- high quality
+- ...
+
 
 ### Occlusion Culling and Frustrum Culling
 
@@ -63,6 +77,10 @@ To enable the first one go back to the same top left dropdown static menu in the
 
 Generally speaking most of the objects use both occluder and ocludee. Maybe in some case for really big object it is not necessary to hide them because there are just too big to be hidden by an occluder.
 
-The second option focus on the GPU Resident Drawer. It can only be used with URP or HDRP. Please follow this links that provides the steps to implement it: [link](https://docs.unity3d.com/6000.3/Documentation/Manual/urp/gpu-culling.html) (it doesn't take a lot of time).
+The second option focus on the GPU Resident Drawer. It can only be used with URP or HDRP. Please follow this links that provides the steps to implement it: [link](https://docs.unity3d.com/6000.3/Documentation/Manual/urp/gpu-resident-drawer.html#enable-the-gpu-resident-drawer) or using this book (page 95):
+[Unity Console & PC Game Performance Optimization](https://unity.com/resources/console-pc-game-performance-optimization-unity-6?isGated=false)
+
+You'll also need to change a setting of each universal render data asset. In the rendering section change the depth texture mode to after opaque. Without this parameter the frustrum culling works but the occlusion culling seems not to be able to hide gameobjects.
+
 
 Note that when we enable occlusion culling on a camera, frustrum culling is also applied. Frustrum culling is used to hide gameobjects that are not present in the actual field of view of the camera.
